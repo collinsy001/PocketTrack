@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Manage your personal finances with PocketTrack."
+    />
+
+    <title>PocketTrack | Personal Finance</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <div class="app-container">
+      <!-- App content will go here -->
+
+      <aside class="desktop-sidebar">
+        <div class="sidebar-brand">
+          <img src="./assets/logo.png" alt="PocketTrack logo" />
+          <span>PocketTrack</span>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Desktop navigation">
+          <a href="#" class="sidebar-link active">
+            <i data-lucide="house"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="#" class="sidebar-link">
+            <i data-lucide="arrow-left-right"></i>
+            <span>Transactions</span>
+          </a>
+
+          <a href="#" class="sidebar-link">
+            <i data-lucide="chart-no-axes-combined"></i>
+            <span>Analytics</span>
+          </a>
+
+          <a href="#" class="sidebar-link">
+            <i data-lucide="settings"></i>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </aside>
+
+      <div class="app-main">
+        <header class="app-header">
+          <div class="brand">
+            <img src="./assets/logo.png" alt="PocketTrack logo" />
+            <span>PocketTrack</span>
+          </div>
+
+          <div class="header-actions">
+            <button class="icon-button" aria-label="Notifications">
+              <i data-lucide="bell"></i>
+            </button>
+
+            <button
+              class="add-transaction-fab"
+              id="open-transaction-modal"
+              aria-label="Add transaction"
+            >
+              <i data-lucide="plus"></i>
+              <span>Add Transaction</span>
+            </button>
+
+            <div class="profile-avatar">
+              <span>O</span>
+            </div>
+          </div>
+        </header>
+
+        <main class="dashboard">
+          <section class="balance-section">
+            <div class="balance-card">
+              <div class="balance-top">
+                <p>Total Balance</p>
+                <button
+                  class="balance-toggle"
+                  aria-label="Toggle balance visibility"
+                >
+                  <i data-lucide="eye"></i>
+                </button>
+              </div>
+
+              <h1 class="balance-amount">₦250,000.00</h1>
+
+              <div class="balance-divider"></div>
+
+              <div class="balance-details">
+                <div class="balance-item">
+                  <div class="balance-label">
+                    <i data-lucide="trending-up"></i>
+                    <span>Income</span>
+                  </div>
+                  <h3>₦350,000.00</h3>
+                </div>
+
+                <div class="balance-item">
+                  <div class="balance-label">
+                    <i data-lucide="trending-down"></i>
+                    <span>Expenses</span>
+                  </div>
+                  <h3>₦100,000.00</h3>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="quick-actions">
+            <button class="action-button income-action">
+              <span class="action-icon">
+                <i data-lucide="plus"></i>
+              </span>
+              <span>
+                <strong>Add Income</strong>
+                <small>Record money received</small>
+              </span>
+            </button>
+
+            <button class="action-button expense-action">
+              <span class="action-icon">
+                <i data-lucide="minus"></i>
+              </span>
+              <span>
+                <strong>Add Expense</strong>
+                <small>Record money spent</small>
+              </span>
+            </button>
+          </section>
+
+          <section class="transactions-section">
+            <div class="section-heading">
+              <div>
+                <h2>Recent Transactions</h2>
+                <p>Your latest financial activities</p>
+              </div>
+
+              <button class="view-all-button">View all</button>
+            </div>
+
+            <div class="transaction-list">
+              <article class="transaction-card">
+                <div class="transaction-icon food-icon">
+                  <i data-lucide="utensils"></i>
+                </div>
+
+                <div class="transaction-info">
+                  <h3>Lunch</h3>
+                  <p>Food · Today</p>
+                </div>
+
+                <div class="transaction-amount expense-text">-₦5,000</div>
+              </article>
+
+              <article class="transaction-card">
+                <div class="transaction-icon income-icon">
+                  <i data-lucide="briefcase-business"></i>
+                </div>
+
+                <div class="transaction-info">
+                  <h3>Freelance Payment</h3>
+                  <p>Freelance · Yesterday</p>
+                </div>
+
+                <div class="transaction-amount income-text">+₦50,000</div>
+              </article>
+
+              <article class="transaction-card">
+                <div class="transaction-icon transport-icon">
+                  <i data-lucide="car-front"></i>
+                </div>
+
+                <div class="transaction-info">
+                  <h3>Transportation</h3>
+                  <p>Transportation · Nov 28</p>
+                </div>
+
+                <div class="transaction-amount expense-text">-₦2,500</div>
+              </article>
+            </div>
+          </section>
+
+          <section class="spending-section">
+            <div class="section-heading">
+              <div>
+                <h2>Spending Overview</h2>
+                <p>Where your money goes</p>
+              </div>
+
+              <button class="icon-button" aria-label="More spending options">
+                <i data-lucide="ellipsis"></i>
+              </button>
+            </div>
+
+            <div class="spending-total">
+              <span>Total spent this month</span>
+              <h3>₦75,500.00</h3>
+            </div>
+
+            <div class="spending-categories">
+              <div class="spending-category">
+                <div class="category-info">
+                  <span>Food</span>
+                  <strong>₦30,000</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: 80%"></div>
+                </div>
+              </div>
+
+              <div class="spending-category">
+                <div class="category-info">
+                  <span>Transportation</span>
+                  <strong>₦20,000</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: 55%"></div>
+                </div>
+              </div>
+
+              <div class="spending-category">
+                <div class="category-info">
+                  <span>Shopping</span>
+                  <strong>₦15,500</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: 40%"></div>
+                </div>
+              </div>
+
+              <div class="spending-category">
+                <div class="category-info">
+                  <span>Utilities</span>
+                  <strong>₦10,000</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: 25%"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <section class="transaction-modal" id="transaction-modal" hidden>
+          <div class="modal-overlay"></div>
+
+          <div class="transaction-form-container">
+            <div class="modal-heading">
+              <div>
+                <h2>Add Transaction</h2>
+                <p>Record your income or expenses</p>
+              </div>
+
+              <button type="button" class="close-modal" aria-label="Close">
+                <i data-lucide="x"></i>
+              </button>
+            </div>
+
+            <form id="transaction-form">
+              <div class="type-selector">
+                <label>
+                  <input type="radio" name="type" value="expense" checked />
+                  <span>Expense</span>
+                </label>
+
+                <label>
+                  <input type="radio" name="type" value="income" />
+                  <span>Income</span>
+                </label>
+              </div>
+
+              <div class="form-group">
+                <label for="description">Description</label>
+                <input
+                  type="text"
+                  id="description"
+                  placeholder="What was this transaction for?"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="amount">Amount (₦)</label>
+                <input
+                  type="number"
+                  id="amount"
+                  placeholder="0.00"
+                  min="0.01"
+                  step="0.01"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category" required>
+                  <option value="">Select category</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="date">Date</label>
+                <input type="date" id="date" required />
+              </div>
+
+              <button type="submit" class="save-transaction">
+                Save Transaction
+              </button>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <a href="#" class="nav-item active">
+          <i data-lucide="house"></i>
+          <span>Home</span>
+        </a>
+
+        <a href="#" class="nav-item">
+          <i data-lucide="arrow-left-right"></i>
+          <span>Transactions</span>
+        </a>
+
+        <a href="#" class="nav-item">
+          <i data-lucide="chart-no-axes-combined"></i>
+          <span>Analytics</span>
+        </a>
+
+        <a href="#" class="nav-item">
+          <i data-lucide="settings"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
