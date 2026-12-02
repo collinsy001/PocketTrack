@@ -337,6 +337,31 @@ button {
   color: #2563eb;
 }
 
+.utility-icon {
+  background: #fef9c3;
+  color: #ca8a04;
+}
+
+.rent-icon {
+  background: #ede9fe;
+  color: #7c3aed;
+}
+
+.shopping-icon {
+  background: #fce7f3;
+  color: #db2777;
+}
+
+.healthcare-icon {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.other-expense-icon {
+  background: #e2e8f0;
+  color: #475569;
+}
+
 .transaction-info {
   flex: 1;
   min-width: 0;
@@ -365,6 +390,23 @@ button {
 
 .income-text {
   color: #16a34a;
+}
+.delete-transaction {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  padding: 6px;
+  border-radius: 8px;
+}
+
+.delete-transaction:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.delete-transaction svg {
+  width: 17px;
+  height: 17px;
 }
 
 /* 5. Spending overview
