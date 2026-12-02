@@ -36,22 +36,22 @@
         </div>
 
         <nav class="sidebar-nav" aria-label="Desktop navigation">
-          <a href="#" class="sidebar-link active">
+          <a href="#" class="sidebar-link active" data-page="dashboard">
             <i data-lucide="house"></i>
             <span>Dashboard</span>
           </a>
 
-          <a href="#" class="sidebar-link">
+          <a href="#" class="sidebar-link" data-page="transactions">
             <i data-lucide="arrow-left-right"></i>
             <span>Transactions</span>
           </a>
 
-          <a href="#" class="sidebar-link">
+          <a href="#" class="sidebar-link" data-page="analytics">
             <i data-lucide="chart-no-axes-combined"></i>
             <span>Analytics</span>
           </a>
 
-          <a href="#" class="sidebar-link">
+          <a href="#" class="sidebar-link" data-page="settings">
             <i data-lucide="settings"></i>
             <span>Settings</span>
           </a>
@@ -98,7 +98,7 @@
                 </button>
               </div>
 
-              <h1 class="balance-amount">₦250,000.00</h1>
+              <h1 class="balance-amount" id="total-balance">₦0.00</h1>
 
               <div class="balance-divider"></div>
 
@@ -108,7 +108,7 @@
                     <i data-lucide="trending-up"></i>
                     <span>Income</span>
                   </div>
-                  <h3>₦350,000.00</h3>
+                  <h3 id="total-income">₦0.00</h3>
                 </div>
 
                 <div class="balance-item">
@@ -116,7 +116,7 @@
                     <i data-lucide="trending-down"></i>
                     <span>Expenses</span>
                   </div>
-                  <h3>₦100,000.00</h3>
+                  <h3 id="total-expenses">₦0.00</h3>
                 </div>
               </div>
             </div>
@@ -154,46 +154,7 @@
               <button class="view-all-button">View all</button>
             </div>
 
-            <div class="transaction-list">
-              <article class="transaction-card">
-                <div class="transaction-icon food-icon">
-                  <i data-lucide="utensils"></i>
-                </div>
-
-                <div class="transaction-info">
-                  <h3>Lunch</h3>
-                  <p>Food · Today</p>
-                </div>
-
-                <div class="transaction-amount expense-text">-₦5,000</div>
-              </article>
-
-              <article class="transaction-card">
-                <div class="transaction-icon income-icon">
-                  <i data-lucide="briefcase-business"></i>
-                </div>
-
-                <div class="transaction-info">
-                  <h3>Freelance Payment</h3>
-                  <p>Freelance · Yesterday</p>
-                </div>
-
-                <div class="transaction-amount income-text">+₦50,000</div>
-              </article>
-
-              <article class="transaction-card">
-                <div class="transaction-icon transport-icon">
-                  <i data-lucide="car-front"></i>
-                </div>
-
-                <div class="transaction-info">
-                  <h3>Transportation</h3>
-                  <p>Transportation · Nov 28</p>
-                </div>
-
-                <div class="transaction-amount expense-text">-₦2,500</div>
-              </article>
-            </div>
+            <div class="transaction-list"></div>
           </section>
 
           <section class="spending-section">
@@ -210,49 +171,11 @@
 
             <div class="spending-total">
               <span>Total spent this month</span>
-              <h3>₦75,500.00</h3>
+              <h3 id="monthly-spending">₦0.00</h3>
             </div>
 
-            <div class="spending-categories">
-              <div class="spending-category">
-                <div class="category-info">
-                  <span>Food</span>
-                  <strong>₦30,000</strong>
-                </div>
-                <div class="progress-track">
-                  <div class="progress-fill" style="width: 80%"></div>
-                </div>
-              </div>
-
-              <div class="spending-category">
-                <div class="category-info">
-                  <span>Transportation</span>
-                  <strong>₦20,000</strong>
-                </div>
-                <div class="progress-track">
-                  <div class="progress-fill" style="width: 55%"></div>
-                </div>
-              </div>
-
-              <div class="spending-category">
-                <div class="category-info">
-                  <span>Shopping</span>
-                  <strong>₦15,500</strong>
-                </div>
-                <div class="progress-track">
-                  <div class="progress-fill" style="width: 40%"></div>
-                </div>
-              </div>
-
-              <div class="spending-category">
-                <div class="category-info">
-                  <span>Utilities</span>
-                  <strong>₦10,000</strong>
-                </div>
-                <div class="progress-track">
-                  <div class="progress-fill" style="width: 25%"></div>
-                </div>
-              </div>
+            <div class="spending-categories" id="spending-categories">
+              <!-- JavaScript will generate the categories here -->
             </div>
           </section>
         </main>
@@ -267,7 +190,12 @@
                 <p>Record your income or expenses</p>
               </div>
 
-              <button type="button" class="close-modal" aria-label="Close">
+              <button
+                type="button"
+                class="close-modal"
+                id="close-transaction-modal"
+                aria-label="Close"
+              >
                 <i data-lucide="x"></i>
               </button>
             </div>
@@ -352,5 +280,6 @@
     <script>
       lucide.createIcons();
     </script>
+    <script src="script.js"></script>
   </body>
 </html>
